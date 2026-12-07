@@ -1,7 +1,7 @@
 /* bunka.world – home page: carousel, map, filter */
 {
   const checked = new Set();          // "era:type" keys (or "other")
-  const closed = new Set();           // collapsed groups in the filter
+  const closed = new Set(CATEGORIES.map(c => c.id));           // collapsed groups in the filter
 
   /* ---------- Carousel ---------- */
   // Shows `perView` objects starting at `start`; arrows move one object, looping round.
