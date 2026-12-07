@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#111"/>
+  <!-- "b": stem + bowl -->
+  <rect x="11" y="7" width="10" height="48" rx="1" fill="#fff"/>
+  <path fill="#fff" fill-rule="evenodd" d="M30 21a17 17 0 1 1 0 34a17 17 0 0 1 0-34Zm0 9a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z"/>
+  <!-- the gold "dot" from bunka.world -->
+  <rect x="49" y="45" width="10" height="10" fill="#dca83c"/>
+</svg>

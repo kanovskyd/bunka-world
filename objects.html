@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.remove("no-js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Objects – bunka.world</title>
+  <meta name="description" content="All military history sites on bunka.world: bunkers, shelters, command posts, museums and memorials in Czechia.">
+  <meta name="author" content="bunka.world">
+  <meta name="keywords" content="bunkr, kryt, vojenské muzeum, studená válka, druhá světová válka, bunker, shelter, military museum, Cold War, Czechia">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="bunka.world">
+  <meta property="og:title" content="Objects – bunka.world">
+  <meta property="og:description" content="All military history sites on bunka.world: bunkers, shelters, command posts, museums and memorials in Czechia.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <link rel="canonical" href="objects.html">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css?v=20261205c">
+</head>
+<body data-page="objects">
+  <header class="site-header">
+    <div class="lang js-only" role="group" aria-label="Language / Jazyk">
+      <button type="button" data-lang="cs">cs</button>
+      <button type="button" data-lang="en">en</button>
+    </div>
+    <a class="logo" href="./" aria-label="bunka.world – home"><span class="b">bunka</span><span class="d">.</span><span class="w">world</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./" data-i18n="home">Home</a>
+      <a href="objects.html" class="active" aria-current="page" data-i18n="objects">Objects</a>
+      <a href="about.html" data-i18n="about">About</a>
+      <a href="contact.html" data-i18n="contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1 class="page-title" data-i18n="objects">Objects</h1>
+    <noscript><p class="noscript">The list of objects needs JavaScript. Please turn it on.</p></noscript>
+    <div class="grid" id="grid"></div>
+    <nav class="pager" id="pager" aria-label="Pages"></nav>
+    <p class="page-info" id="page-info"></p>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>bunka.world</strong> – <span data-i18n="tagline">Bunkers, shelters and military museums in Czechia</span></p>
+  </footer>
+
+  <script src="js/data.js?v=20261205c"></script>
+  <script src="js/common.js?v=20261205c"></script>
+  <script>
+  {
+    const PER_PAGE = 16;                       // 4 × 4
+    // A–Z by name, Czech alphabet rules (Č after C, Ch after H), numbers in natural order
+    const SORTED = [...OBJECTS].sort((a, b) =>
+      a.name.localeCompare(b.name, "cs", { sensitivity: "base", numeric: true }));
+    const pages = Math.max(1, Math.ceil(SORTED.length / PER_PAGE));
+    const url = p => p === 1 ? "objects.html" : `objects.html?page=${p}`;
+    const raw = new URLSearchParams(location.search).get("page");
+    let page = 1;
+    if (raw !== null) {
+      // only ?page=2…N are valid; anything else goes to its one proper address
+      const n = /^\d+$/.test(raw) ? +raw : 1;
+      page = Math.min(Math.max(n, 1), pages);
+      if (String(page) !== raw || page === 1) location.replace(url(page));
+    }
+    if (page > 1) document.querySelector('link[rel=canonical]').href = url(page);
+
+    const link = (p, label, aria = "") => `<a href="${url(p)}" ${aria}>${label}</a>`;
+
+    function render() {
+      const items = SORTED.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+      document.getElementById("grid").innerHTML = items.map(o => `
+        <a class="card" href="object.html?id=${encodeURIComponent(o.id)}">
+          ${photo(o)}
+          <h3>${esc(o.name)}</h3>
+        </a>`).join("");
+
+      let html = page > 1
+        ? link(page - 1, "←", `aria-label="${esc(t("prev"))}"`)
+        : `<span class="off" aria-hidden="true">←</span>`;
+      for (let p = 1; p <= pages; p++) {
+        html += p === page ? `<span class="cur" aria-current="page">${p}</span>` : link(p, p);
+      }
+      html += page < pages
+        ? link(page + 1, "→", `aria-label="${esc(t("next"))}"`)
+        : `<span class="off" aria-hidden="true">→</span>`;
+      document.getElementById("pager").innerHTML = html;
+      const from = (page - 1) * PER_PAGE + 1, to = from + items.length - 1;
+      document.getElementById("page-info").textContent = `${from}–${to} / ${OBJECTS.length}`;
+    }
+
+    onLangChange(render);
+    applyLang();
+  }
+  </script>
+</body>
+</html>

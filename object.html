@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.remove("no-js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Object – bunka.world</title>
+  <link rel="canonical" href="objects.html">
+  <meta name="description" content="Details of a military history site in Czechia: address, location, website and description.">
+  <meta name="author" content="bunka.world">
+  <meta name="keywords" content="bunkr, kryt, vojenské muzeum, studená válka, druhá světová válka, bunker, shelter, military museum, Cold War, Czechia">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="bunka.world">
+  <meta property="og:title" content="Object – bunka.world">
+  <meta property="og:description" content="Details of a military history site in Czechia: address, location, website and description.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css?v=20261205c">
+</head>
+<body>
+  <header class="site-header">
+    <div class="lang js-only" role="group" aria-label="Language / Jazyk">
+      <button type="button" data-lang="cs">cs</button>
+      <button type="button" data-lang="en">en</button>
+    </div>
+    <a class="logo" href="./" aria-label="bunka.world – home"><span class="b">bunka</span><span class="d">.</span><span class="w">world</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./" data-i18n="home">Home</a>
+      <a href="objects.html" class="active" aria-current="page" data-i18n="objects">Objects</a>
+      <a href="about.html" data-i18n="about">About</a>
+      <a href="contact.html" data-i18n="contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="obj">
+    <h1 class="obj-title">Object</h1>
+    <noscript><p class="noscript">The object details need JavaScript. Please turn it on, or go back to <a href="./">the home page</a>.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>bunka.world</strong> – <span data-i18n="tagline">Bunkers, shelters and military museums in Czechia</span></p>
+  </footer>
+
+  <script src="js/data.js?v=20261205c"></script>
+  <script src="js/common.js?v=20261205c"></script>
+  <script>
+  {
+    const id = new URLSearchParams(location.search).get("id");
+    if (!id) location.replace("objects.html");      // no duplicate of the list page
+    const o = OBJECTS.find(x => x.id === id);
+    const root = document.getElementById("obj");
+    if (o) document.querySelector('link[rel=canonical]').href = `object.html?id=${encodeURIComponent(o.id)}`;
+
+    function tagLabel(c) {
+      const [era, ty] = c.split(":");
+      const cat = CATEGORIES.find(x => x.id === era);
+      if (!cat) return c;
+      return ty ? `${cat.label[LANG]} · ${TYPE_LABELS[ty][LANG]}` : cat.label[LANG];
+    }
+
+    function render() {
+      if (!o) {
+        root.innerHTML = `<h1 class="obj-title">${esc(t("notfound"))}</h1>
+          <p class="notfound"><a href="objects.html">${esc(t("back"))}</a></p>`;
+        return;
+      }
+      document.title = `${o.name} – bunka.world`;
+      setMeta(`${o.name} – ${o.address}. ${t("metaObj")}`);
+      const coords = `${o.lat.toFixed(6)}, ${o.lng.toFixed(6)}`;
+      const osm = `https://www.openstreetmap.org/?mlat=${o.lat}&mlon=${o.lng}#map=15/${o.lat}/${o.lng}`;
+      const paras = (o.desc[LANG] || []).filter(p => p && p.trim() !== "-");
+      root.innerHTML = `
+        <h1 class="obj-title">${esc(o.name)}</h1>
+        <div class="obj-top">
+          ${photo(o)}
+          <dl class="panel facts">
+            <dt>${esc(t("address"))}</dt><dd>${esc(o.address)}</dd>
+            <dt>${esc(t("location"))}</dt><dd><a href="${osm}">${coords}</a>${o.approx ? ` <small>${esc(t("approx"))}</small>` : ""}</dd>
+            <dt>${esc(t("web"))}</dt><dd>${o.web ? `<a href="${esc(webHref(o.web))}">${esc(webText(o.web))}</a>` : "—"}</dd>
+          </dl>
+        </div>
+        <article class="panel desc">
+          <div class="tags">${o.cats.map(c => `<span>${esc(tagLabel(c))}</span>`).join("")}</div>
+          ${paras.map(p => `<p>${p}</p>`).join("")}
+        </article>
+        <p class="back"><a href="objects.html">${esc(t("back"))}</a></p>`;
+    }
+
+    onLangChange(render);
+    applyLang();
+  }
+  </script>
+</body>
+</html>

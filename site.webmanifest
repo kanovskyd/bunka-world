@@ -1,0 +1,13 @@
+{
+  "name": "bunka.world",
+  "short_name": "bunka.world",
+  "description": "Bunkers, shelters and military museums in Czechia",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

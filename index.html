@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.remove("no-js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home – bunka.world</title>
+  <meta name="description" content="Interactive map of bunkers, shelters and military museums in Czechia – from the First World War to the Cold War.">
+  <meta name="author" content="bunka.world">
+  <meta name="keywords" content="bunkr, kryt, vojenské muzeum, studená válka, druhá světová válka, bunker, shelter, military museum, Cold War, Czechia">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="bunka.world">
+  <meta property="og:title" content="Home – bunka.world">
+  <meta property="og:description" content="Interactive map of bunkers, shelters and military museums in Czechia – from the First World War to the Cold War.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <link rel="canonical" href="./">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/style.css?v=20261205c">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="lang js-only" role="group" aria-label="Language / Jazyk">
+      <button type="button" data-lang="cs">cs</button>
+      <button type="button" data-lang="en">en</button>
+    </div>
+    <a class="logo" href="./" aria-label="bunka.world – home"><span class="b">bunka</span><span class="d">.</span><span class="w">world</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./" class="active" aria-current="page" data-i18n="home">Home</a>
+      <a href="objects.html" data-i18n="objects">Objects</a>
+      <a href="about.html" data-i18n="about">About</a>
+      <a href="contact.html" data-i18n="contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1 class="sr-only" data-i18n="homeH1">Military sites on the map</h1>
+    <noscript><p class="noscript">The object carousel, map and filter need JavaScript. Turn it on to browse the places, or read <a href="about.html">About</a> and <a href="contact.html">Contact</a>.</p></noscript>
+
+    <section class="carousel js-only" id="objects" aria-label="Objects">
+      <button class="car-btn" id="prev" type="button" aria-label="Previous">
+        <svg viewBox="0 0 36 120" width="18" height="60" aria-hidden="true"><path d="M36 0v120L0 60z"/></svg>
+      </button>
+      <div class="track" id="track" tabindex="0" aria-live="polite"></div>
+      <button class="car-btn" id="next" type="button" aria-label="Next">
+        <svg viewBox="0 0 36 120" width="18" height="60" aria-hidden="true"><path d="M0 0v120l36-60z"/></svg>
+      </button>
+    </section>
+
+    <section class="explore js-only">
+      <div id="map" aria-label="Map of objects"></div>
+      <aside>
+        <h2 class="filter-title" data-i18n="filter">Filter</h2>
+        <div class="filter">
+          <ul id="filter-list"></ul>
+          <div class="filter-foot">
+            <span id="count"></span>
+            <button type="button" id="clear" data-i18n="clear">Clear filter</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>bunka.world</strong> – <span data-i18n="tagline">Bunkers, shelters and military museums in Czechia</span></p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/data.js?v=20261205c"></script>
+  <script src="js/common.js?v=20261205c"></script>
+  <script src="js/config.js?v=20261205c"></script>
+  <script src="js/home.js?v=20261205c"></script>
+</body>
+</html>
